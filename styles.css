@@ -615,6 +615,7 @@ header { width: 100%; max-width: 1240px; }
   cursor: pointer;
   transition: background 0.18s;
   z-index: 1;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -677,6 +678,7 @@ header { width: 100%; max-width: 1240px; }
   color: var(--ink);
   opacity: 0.16;
   pointer-events: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 .cell:hover:not(.taken) .coord-label { opacity: 0.45; }
@@ -1666,6 +1668,7 @@ header { width: 100%; max-width: 1240px; }
 .bg-sym {
   position: absolute; bottom: -8%; opacity: 0;
   animation: bgFloat linear infinite;
+  -webkit-user-select: none;
   user-select: none; will-change: transform, opacity;
   color: var(--ink);
 }
