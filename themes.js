@@ -226,7 +226,7 @@ function applyTheme(key) {
    Papyrus helper functions
 ───────────────────────────────────────────── */
 function getBorderSVG(pattern, ink, opacity, flip) {
-  const f = flip ? ' transform="scale(1,-1) translate(0,-32)"' : '';
+  const f = flip ? ' style="transform:scaleY(-1)"' : '';
   if (pattern === 'wave') {
     return `<svg class="border-svg" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true"${f}><defs><filter id="b-w-ink"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="0.6"/></filter></defs><g filter="url(#b-w-ink)" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="${opacity}"><path d="M0 16 Q 10 4 20 16 T 40 16 T 60 16 T 80 16 T 100 16 T 120 16 T 140 16 T 160 16 T 180 16 T 200 16 T 220 16 T 240 16 T 260 16 T 280 16 T 300 16 T 320 16 T 340 16 T 360 16 T 380 16 T 400 16"/><path d="M0 22 Q 10 14 20 22 T 40 22 T 60 22 T 80 22 T 100 22 T 120 22 T 140 22 T 160 22 T 180 22 T 200 22 T 220 22 T 240 22 T 260 22 T 280 22 T 300 22 T 320 22 T 340 22 T 360 22 T 380 22 T 400 22" opacity="0.5"/></g></svg>`;
   }

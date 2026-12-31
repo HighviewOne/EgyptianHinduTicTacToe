@@ -863,3 +863,19 @@ test('<body> has no background of its own, so the papyrus layer behind it shows'
   expect(bodyRules.length).toBeGreaterThan(0);
   bodyRules.forEach(m => expect(m[2]).not.toMatch(/background/));
 });
+
+test('The board comes before the mode, match, theme and fun buttons', () => {
+  page = bootPage();
+  const board = page.$('board');
+  for (const sel of ['.mode-row', '.match-row', '.theme-row', '.fun-row']) {
+    const after = board.compareDocumentPosition(page.w.document.querySelector(sel)) & 4;   // DOCUMENT_POSITION_FOLLOWING
+    expect([sel, after]).toEqual([sel, 4]);
+  }
+});
+
+test('Dragon and Phoenix text does not contradict the lore (no fire-breathing, no rising from flames)', () => {
+  page = bootPage();
+  const data = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
+  const theme = data.slice(data.indexOf("'dragon-phoenix': {"), data.indexOf("'samurai-ninja': {"));
+  expect(theme).not.toMatch(/flame|breathes fire|sacred fire/i);
+});
