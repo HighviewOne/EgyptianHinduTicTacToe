@@ -120,6 +120,8 @@ function scheduleAI() {
 }
 
 function setMode(mode) {
+  // Picking a mode ends the demo; otherwise it stays on with nobody to move
+  if (spectatorMode) toggleSpectator();
   aiMode = mode;
   document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(mode ? `mode-${mode}` : 'mode-2p').classList.add('active');

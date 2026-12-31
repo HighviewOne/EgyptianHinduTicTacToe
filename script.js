@@ -205,6 +205,9 @@ function restoreChaos(g) {
   chaosState = { ...chaosState, ...(g.chaosState || {}) };
   chaosLog   = Array.isArray(g.chaosLog) ? g.chaosLog : [];
   updateChaosBar();
+  markUsedChaosChips();
+}
+function markUsedChaosChips() {
   Object.entries(CHAOS_USED_FLAGS).forEach(([id, flag]) => { if (chaosState[flag]) markChaosUsed(id); });
   if (chaosLog.some(e => e.name === 'Cursed Skip') && !chaosState.skipNext) markChaosUsed('cursed-skip');
 }
@@ -423,6 +426,7 @@ function undo() {
   }
 
   chaosState   = { ...snap.chaosState };
+  if (chaosMode) { updateChaosBar(); markUsedChaosChips(); }   // a taken-back rule can fire again
 
   aiThinking = false;
   lastPlacedCell = -1;
@@ -977,6 +981,7 @@ function savePrefs() {
       mode:       aiMode,
       chaos:      chaosMode,
       match:      matchTarget,
+      chaosRules: [...chaosEnabled],
       name1:      customNames.egypt,
       name2:      customNames.hindu,
       volSfx:     parseFloat(document.getElementById('vol-slider').value) / 100,
@@ -1078,18 +1083,26 @@ document.addEventListener('keydown', e => {
     document.getElementById('match-victory').classList.remove('visible');
     document.getElementById('shortcut-help').classList.remove('visible');
     document.getElementById('analysis-modal').classList.remove('visible');
-    closeMoreMenu();
+    if (!document.getElementById('more-menu').hidden) {
+      closeMoreMenu();
+      document.getElementById('btn-more').focus();
+    }
     document.getElementById('achievements-modal').classList.remove('visible');
     document.getElementById('lore-modal').classList.remove('visible');
     document.getElementById('chaos-config-panel').style.display = 'none';
     return;
   }
+  // Leave browser shortcuts alone (Ctrl+S must not start the demo and wipe the game)
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   // ? opens shortcut help (works even during intro/chaos)
   if ((e.key === '?' || e.key === '/') && !e.repeat) {
     document.getElementById('shortcut-help').classList.toggle('visible');
     return;
   }
   if (introShowing || chaosShowing) return;
+  // Don't play on the board hidden behind an open panel (A still closes the analysis)
+  if (document.querySelector('#stats-modal.visible, #achievements-modal.visible, #lore-modal.visible, #shortcut-help.visible') ||
+      (e.code !== 'KeyA' && document.querySelector('#analysis-modal.visible'))) return;
   if (/^Digit[1-9]$/.test(e.code)) {
     handleClick(parseInt(e.code.slice(-1)) - 1);
   } else if (/^Numpad[1-9]$/.test(e.code)) {
@@ -1105,8 +1118,7 @@ document.addEventListener('keydown', e => {
   } else if (e.code === 'KeyH' && !e.repeat) {
     showHint();
   } else if (e.code === 'KeyF' && !e.repeat) {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-    else document.exitFullscreen().catch(() => {});
+    toggleFullscreen();
   } else if (e.code === 'KeyA' && !e.repeat) {
     const am = document.getElementById('analysis-modal');
     if (am.classList.contains('visible')) am.classList.remove('visible');
@@ -1116,10 +1128,7 @@ document.addEventListener('keydown', e => {
   } else if (e.code === 'KeyR' && !e.repeat) {
     if (gameState.gameOver && !replaying) replayGame();
   } else if (e.code === 'KeyC' && !e.repeat) {
-    if (chaosMode) {
-      const cp = document.getElementById('chaos-config-panel');
-      cp.style.display = cp.style.display === 'none' ? '' : 'none';
-    }
+    if (chaosMode) toggleChaosConfig();
   }
 });
 
@@ -1251,13 +1260,12 @@ document.addEventListener('click', e => {
   if (!e.target.closest || !e.target.closest('.more-wrap')) closeMoreMenu();
 });
 
-document.getElementById('btn-fullscreen').addEventListener('click', () => {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen().catch(() => {});
-  } else {
-    document.exitFullscreen().catch(() => {});
-  }
-});
+function toggleFullscreen() {
+  if (!document.documentElement.requestFullscreen) return;   // not available on some iPhones
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
 document.addEventListener('fullscreenchange', () => {
   document.getElementById('btn-fullscreen').textContent =
     document.fullscreenElement ? '✕ Exit full screen' : '⛶ Full screen';

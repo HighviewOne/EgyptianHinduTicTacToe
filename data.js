@@ -386,11 +386,11 @@ const ACHIEVEMENTS = [
 const DID_YOU_KNOW = [
   "💡 Press H for a hint — it shows and names the best possible move.",
   "💡 Press ? to see all keyboard shortcuts at any time.",
-  "💡 Chaos mode has 13 wild rules — toggle individual ones with the ⚙ button.",
+  "💡 Chaos mode has 9 wild rules — toggle individual ones with the ⚙ button.",
   "💡 A ✓ pops up on your piece when you make the best possible move.",
   "💡 Press R after a game to replay every move with animation.",
   "💡 Coordinate labels A1–C3 on empty cells match the move log and analysis notation.",
-  "💡 Best of 3 / 5 / 7 match mode — first player to the threshold wins the crown.",
+  "💡 Best of 3 match mode — the first player to win 2 rounds takes the crown.",
   "💡 All 5 named themes have unique music, sounds, lore, and win messages.",
   "💡 The ✦ Random theme generates a brand new palette and symbol pair every time.",
   "💡 ↩ Undo lets you take back your last move — even against the AI.",

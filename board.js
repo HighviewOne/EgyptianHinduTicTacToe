@@ -22,6 +22,8 @@ function updateBoardColor() {
    Render board
 ───────────────────────────────────────────── */
 function renderBoard(winCells = []) {
+  // Cells are rebuilt below; keep a keyboard player's place on the board
+  const _focusIdx = [...boardEl.children].indexOf(document.activeElement);
   boardEl.innerHTML = '';
   // Keep hover-preview symbol current with the active player
   boardEl.style.setProperty('--hover-sym-display', `"${SYMBOLS[gameState.currentPlayer] || ''}"`);
@@ -39,6 +41,7 @@ function renderBoard(winCells = []) {
     cell.setAttribute('aria-label', !val ? `${_pos}, empty` : `${_pos}, ${playerName(val)}`);
     if (val) {
       cell.classList.add('taken', `${val}-cell`);
+      cell.setAttribute('tabindex', '-1');   // arrow keys can cross it; Tab skips it
       {
         const ink = val === EGYPT
           ? (currentTheme.p1ink || currentTheme.players.egypt.primary || '#9b3b14')
@@ -76,6 +79,7 @@ function renderBoard(winCells = []) {
     if (!spectatorMode) cell.addEventListener('click', () => handleClick(i));
     boardEl.appendChild(cell);
   });
+  if (_focusIdx >= 0 && _focusIdx < 9) boardEl.children[_focusIdx].focus({ preventScroll: true });
   // Inject SVG grid lines after layout via rAF
   requestAnimationFrame(() => injectGridLines());
 }
@@ -295,8 +299,8 @@ function getHintMove(b, player) {
 function showHint() {
   if (gameState.gameOver || aiThinking || replaying) return;
   if (aiMode && gameState.currentPlayer === HINDU) return;
+  if (boardEl.querySelector('.hint-cell')) return;   // already showing; a second save would keep the hint text
   clearTimeout(hintTimer);
-  boardEl.querySelectorAll('.cell').forEach(c => c.classList.remove('hint-cell'));
   hintUsedThisGame = true;
   const best = getHintMove(rulesBoard(), gameState.currentPlayer);
   if (best < 0) return;

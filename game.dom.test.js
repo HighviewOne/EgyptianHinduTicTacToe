@@ -753,3 +753,113 @@ test('The win screen shows a lore fact from the current theme', () => {
   expect(page.$('lore-toast')).toBeNull();  // the old random lore pop-up is gone
   expect(page.$('chaos-event').classList.contains('visible')).toBe(false);   // nothing covers the card
 });
+
+// ── Review fixes, 2026-12-31 ─────────────────────────────────────────────
+
+test('The chosen Chaos rules survive a reload', () => {
+  const chaosRules = ['smite', 'blessing', 'wild-turn'];
+  page = bootPage({ storage: { ehttt: { key: 'egypt-hindu', chaosRules } } });
+  expect(JSON.parse(page.w.localStorage.getItem('ehttt')).chaosRules).toEqual(chaosRules);
+});
+
+test('Asking for a hint twice does not leave the hint text in the status bar', () => {
+  page = bootPage();
+  page.clock.tick(INTRO_MS);
+  const before = page.$('status').textContent;
+  page.$('btn-hint').click();
+  page.clock.tick(500);
+  page.$('btn-hint').click();
+  page.clock.tick(5000);
+  expect(page.$('status').textContent).toBe(before);
+});
+
+test('Keyboard focus stays on the board after placing a piece, and can cross taken cells', () => {
+  page = bootPage();
+  page.clock.tick(INTRO_MS);
+  const press = key => page.w.document.activeElement
+    .dispatchEvent(new page.w.KeyboardEvent('keydown', { key, bubbles: true }));
+  const focused = () => [...page.$('board').children].indexOf(page.w.document.activeElement);
+  page.$('board').children[4].focus();
+  press('Enter');
+  expect(page.t.state.board[4]).toBe('egypt');
+  expect(focused()).toBe(4);
+  press('ArrowRight');
+  press('ArrowLeft');
+  expect(focused()).toBe(4);
+});
+
+test('Browser shortcuts (Ctrl/Cmd/Alt) do not trigger game shortcuts', () => {
+  page = bootPage();
+  page.clock.tick(INTRO_MS);
+  page.clickCell(0);
+  for (const mod of ['ctrlKey', 'metaKey', 'altKey']) {
+    for (const code of ['KeyS', 'KeyN', 'Digit2']) {
+      page.w.document.dispatchEvent(new page.w.KeyboardEvent('keydown', { code, [mod]: true, bubbles: true }));
+    }
+  }
+  expect(page.$('btn-spectator').textContent).not.toMatch(/Stop/);
+  expect(page.t.state.board.filter(Boolean)).toEqual(['egypt']);
+});
+
+test('Number keys do not play behind an open panel', () => {
+  page = bootPage();
+  page.clock.tick(INTRO_MS);
+  for (const id of ['btn-stats', 'btn-lore', 'btn-achievements', 'btn-analysis']) {
+    page.$(id).click();
+    page.key('Digit1');
+    expect(page.pieces('egypt')).toBe(0);
+    page.key('Escape');
+  }
+  page.key('Digit1');
+  expect(page.pieces('egypt')).toBe(1);
+});
+
+test('C opens the Chaos rule picker with its rules in it', () => {
+  page = bootPage({ storage: { ehttt: { key: 'egypt-hindu', chaos: true } } });
+  page.clock.tick(INTRO_MS + CHAOS_MS);
+  page.key('KeyC');
+  expect(page.$('chaos-config-panel').querySelectorAll('.chaos-rule-toggle')).toHaveLength(9);
+});
+
+test('Picking a mode during the demo ends the demo', () => {
+  page = bootPage();
+  page.clock.tick(INTRO_MS);
+  page.$('btn-spectator').click();
+  page.$('mode-2p').click();
+  page.clock.tick(4000);
+  expect(page.$('btn-spectator').textContent).toMatch(/Demo/);
+  expect(page.t.state.board.every(v => v === null)).toBe(true);
+  page.clickCell(0);
+  expect(page.pieces('egypt')).toBe(1);
+});
+
+test('Undoing a move that fired a Chaos rule un-dims its chip', () => {
+  page = bootPage();
+  page.clock.tick(INTRO_MS);
+  page.t.setChaosEnabled(['solar-flare']);
+  page.setRandom(0.9);
+  page.$('btn-chaos').click();
+  page.clock.tick(CHAOS_MS);
+  page.setRandom(0.1);
+  page.clickCell(0);
+  const used = () => page.$('chaos-chip-solar-flare').classList.contains('used');
+  expect(used()).toBe(true);
+  page.$('btn-undo').click();
+  expect(used()).toBe(false);
+});
+
+test('Tips match the game: 9 Chaos rules, Best of 3 only', () => {
+  page = bootPage();
+  const data = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
+  expect(data).toMatch(/Chaos mode has 9 wild rules/);
+  expect(data).not.toMatch(/3 \/ 5 \/ 7/);
+});
+
+test('<body> has no background of its own, so the papyrus layer behind it shows', () => {
+  page = bootPage();
+  const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const bodyRules = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+    .filter(m => m[1].split(',').some(s => s.trim() === 'body'));
+  expect(bodyRules.length).toBeGreaterThan(0);
+  bodyRules.forEach(m => expect(m[2]).not.toMatch(/background/));
+});
