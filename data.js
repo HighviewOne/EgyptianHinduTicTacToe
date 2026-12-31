@@ -17,8 +17,8 @@ const THEMES = {
     footer:  ['𓂀','☥','𓆙','ॐ','🪷','🔱'],
     loreFacts: [
       "Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid. ☥",
-      "The 'Om' symbol appears over 400 times in the Rigveda, one of humanity's oldest texts.",
-      "Ancient Egyptians believed the heart — not the brain — was the seat of the soul. Ra weighed it against a feather.",
+      "Many Hindu prayers begin and end with 'Om'. One ancient text, the Mandukya Upanishad, is all about that single syllable.",
+      "Ancient Egyptians believed the heart — not the brain — was the seat of the soul. Anubis weighed it against the feather of truth.",
       "The Bhagavad Gita was recited on a battlefield. An entire war paused for a 700-verse philosophical debate.",
       "Hieroglyphs were used for 3,500 years. No one could read them for 1,400 years until the Rosetta Stone. Oops.",
     ],
@@ -248,7 +248,7 @@ const THEMES = {
       "The word 'ninja' only became common in the 20th century. Historically they were called 'shinobi.' Ninja is marketing.",
       "Some samurai practiced ikebana (flower arranging) alongside swordsmanship. Balance is the way of Bushido.",
       "Most historical 'ninja attacks' were disinformation campaigns run by ninja themselves. circa 1400 CE. Genius.",
-      "The katana required over 1,000 folding steps during forging. That's dedication. Also, the math is staggering.",
+      "A katana's steel was folded only about 10 to 15 times, but every fold doubles the layers. Ten folds make 1,024! The math is staggering.",
     ],
     music: {
       scale:  [110, 123.47, 130.81, 164.81, 174.61, 220, 246.94, 261.63, 329.63],
