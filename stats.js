@@ -46,11 +46,11 @@ function getWinLineName(cells) {
 }
 
 function getRank(wins) {
-  if (wins >= 50) return { label: '★ Legend',       color: '#FF4444' };
-  if (wins >= 30) return { label: '◆ Grand Master',  color: '#CF9FFF' };
-  if (wins >= 15) return { label: '● Champion',      color: '#FFD700' };
-  if (wins >= 5)  return { label: '▲ Strategist',    color: '#4FC3F7' };
-  return                  { label: '◌ Novice',        color: 'rgba(255,255,255,.32)' };
+  if (wins >= 50) return { label: '★ Legend',       color: '#8a1a1a' };
+  if (wins >= 30) return { label: '◆ Grand Master',  color: '#5a2a8a' };
+  if (wins >= 15) return { label: '● Champion',      color: '#5f4200' };
+  if (wins >= 5)  return { label: '▲ Strategist',    color: '#1a4a7a' };
+  return                  { label: '◌ Novice',        color: 'rgba(40,20,0,.8)' };
 }
 function updateRankBadges() {
   const s = loadAllTimeStats();

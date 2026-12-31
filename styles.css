@@ -31,9 +31,10 @@
 }
 
 /* ── Reset ── */
+/* Only <html> gets a solid colour: one on <body> would paint over .app-paper-bg (z-index: -1). */
+html { background: var(--paper-shadow); }
 html, body {
   min-height: 100%;
-  background: var(--paper-shadow);
   color: var(--ink);
   font-family: 'IM Fell DW Pica', 'Cormorant Garamond', Georgia, serif;
   overflow-x: hidden;
@@ -278,7 +279,7 @@ header { width: 100%; max-width: 1240px; }
   font-size: 0.88rem;
   line-height: 1.4;
   color: var(--ink);
-  opacity: 0.6;
+  opacity: 0.85;
   margin-top: 10px;
   max-width: 220px;
   margin-left: auto;
@@ -302,11 +303,11 @@ header { width: 100%; max-width: 1240px; }
   font-size: 0.58rem;
   letter-spacing: 0.24em;
   color: var(--ink);
-  opacity: 0.5;
+  opacity: 0.8;
   margin-top: 2px;
 }
 
-.session-rate  { font-size: .52rem; color: rgba(40,20,0,0.4); letter-spacing: .06em; margin-top: 2px; min-height: .8rem; }
+.session-rate  { font-size: .52rem; color: rgba(40,20,0,0.8); letter-spacing: .06em; margin-top: 2px; min-height: .8rem; }
 
 /* Card corner glyphs */
 .player-card-corners {
@@ -361,11 +362,11 @@ header { width: 100%; max-width: 1240px; }
   cursor: pointer;
   background: transparent;
   color: var(--ink);
-  opacity: 0.45;
+  opacity: 0.8;
   transition: opacity 0.2s, border-color 0.2s;
   position: relative;
 }
-.theme-btn:hover  { opacity: 0.85; }
+.theme-btn:hover  { opacity: 1; }
 .theme-btn.active {
   opacity: 1;
   border-bottom: 2px solid var(--p1-ink);
@@ -398,10 +399,10 @@ header { width: 100%; max-width: 1240px; }
   cursor: pointer;
   background: rgba(255,245,215,0.12);
   color: var(--ink);
-  opacity: 0.45;
+  opacity: 0.8;
   transition: all .2s;
 }
-.mode-btn:hover  { opacity: 0.85; background: rgba(255,245,215,0.22); }
+.mode-btn:hover  { opacity: 1; background: rgba(255,245,215,0.22); }
 .mode-btn.active {
   opacity: 1;
   background: rgba(255,245,215,0.28);
@@ -439,8 +440,9 @@ header { width: 100%; max-width: 1240px; }
 }
 
 .status-text { letter-spacing: 0.02em; }
-.status-text.egypt-msg { color: var(--p1-ink); }
-.status-text.hindu-msg { color: var(--p2-ink); }
+/* The player's ink, darkened so the turn message reads on every theme's paper */
+.status-text.egypt-msg { color: color-mix(in srgb, var(--p1-ink) 60%, var(--ink)); }
+.status-text.hindu-msg { color: color-mix(in srgb, var(--p2-ink) 60%, var(--ink)); }
 .status-text.draw-msg  { color: var(--ink); }
 .status-text.hint-msg  { color: var(--accent); }
 
@@ -951,21 +953,21 @@ header { width: 100%; max-width: 1240px; }
 
 .btn-restart {
   background: rgba(var(--p1-rgb),.18);
-  color: var(--p1-ink);
+  color: var(--ink);
   border-color: rgba(var(--p1-rgb),.38);
 }
 .btn-restart:hover { background: rgba(var(--p1-rgb),.28); }
 
 .btn-reset-score {
   background: rgba(255,245,215,0.12);
-  color: rgba(40,20,0,0.55);
+  color: rgba(40,20,0,0.8);
   border: 1px solid rgba(40,20,0,0.18);
 }
 .btn-reset-score:hover { background: rgba(255,245,215,0.22); color: var(--ink); }
 
 .btn-music {
   background: rgba(255,245,215,0.12);
-  color: rgba(40,20,0,0.55);
+  color: rgba(40,20,0,0.8);
   border: 1px solid rgba(40,20,0,0.18);
 }
 .btn-music:hover  { background: rgba(255,245,215,0.22); color: var(--ink); }
@@ -1038,7 +1040,7 @@ header { width: 100%; max-width: 1240px; }
 .btn-undo:disabled { opacity: .28; cursor: not-allowed; }
 
 /* ── Hint / Replay / Analysis ── */
-.btn-hint   { background: rgba(255,245,215,0.18); border: 1px solid rgba(40,20,0,0.22); color: var(--accent); }
+.btn-hint   { background: rgba(255,245,215,0.18); border: 1px solid rgba(40,20,0,0.22); color: var(--ink); }
 .btn-hint:hover:not(:disabled) { background: rgba(255,245,215,0.32); }
 .btn-replay { background: rgba(var(--p1-rgb),.10); border: 1px solid rgba(var(--p1-rgb),.30); color: var(--p1-ink); }
 .btn-replay:hover:not(:disabled) { background: rgba(var(--p1-rgb),.20); }
@@ -1064,7 +1066,7 @@ header { width: 100%; max-width: 1240px; }
   padding: 5px 12px;
   cursor: pointer;
   background: rgba(255,245,215,0.08);
-  color: rgba(40,20,0,0.4);
+  color: rgba(40,20,0,0.8);
   transition: all .2s;
 }
 .fun-btn:hover  { background: rgba(255,245,215,0.18); color: var(--ink); }
@@ -1100,7 +1102,7 @@ header { width: 100%; max-width: 1240px; }
 }
 .match-label {
   font-family: 'IM Fell DW Pica SC', serif; font-size: .62rem;
-  color: rgba(40,20,0,0.45); letter-spacing: .1em;
+  color: rgba(40,20,0,0.8); letter-spacing: .1em;
   text-transform: uppercase; margin-right: 4px;
 }
 .match-btn {
@@ -1109,7 +1111,7 @@ header { width: 100%; max-width: 1240px; }
   border: 1px solid rgba(40,20,0,0.14);
   border-radius: 0; padding: 6px 12px;
   cursor: pointer; background: rgba(255,245,215,0.08);
-  color: rgba(40,20,0,0.38); transition: all .2s;
+  color: rgba(40,20,0,0.8); transition: all .2s;
 }
 .match-btn:hover { background: rgba(255,245,215,0.18); color: var(--ink); }
 .match-btn.active {
@@ -1123,7 +1125,7 @@ header { width: 100%; max-width: 1240px; }
 .draws-row {
   font-family: 'IM Fell DW Pica SC', serif;
   font-size: .72rem; letter-spacing: .18em;
-  color: rgba(40,20,0,0.45); text-align: center;
+  color: rgba(40,20,0,0.8); text-align: center;
 }
 .draws-row span { color: var(--ink); }
 
