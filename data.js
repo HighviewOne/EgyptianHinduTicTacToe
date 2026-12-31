@@ -183,10 +183,10 @@ const THEMES = {
     corners: ['龍','鳳','🐉','🌟'],
     footer:  ['龍','🐉','🌟','鳳','🌸','☁'],
     loreFacts: [
-      "In Chinese mythology, the Dragon and Phoenix represent the Emperor and Empress — cosmic equals in eternal opposition. And yet, here they are on a 3×3 grid.",
+      "In Chinese mythology, the Dragon and Phoenix represent the Emperor and Empress — partners in perfect harmony. And yet, here they are, rivals on a 3×3 grid.",
       "The Chinese Dragon (龍) is benevolent, controlling rain and rivers. It has nothing to do with hoarding gold and terrorising villages. That's the Europeans.",
       "The Fenghuang (鳳凰) is not the Western phoenix — it doesn't rise from ashes. It simply refuses to land anywhere that isn't absolutely worthy of it.",
-      "For 2,000 years, only the Emperor could use the Dragon symbol. The Dragon player carries this historical weight personally and should feel it.",
+      "Emperors made the five-clawed dragon their own badge, and at times almost no one else was allowed to wear it. The Dragon player should feel very important.",
       "Ancient texts say the Fenghuang appears only in times of peace. It has apparently given up waiting and decided to play tic-tac-toe instead.",
     ],
     music: {
@@ -207,7 +207,7 @@ const THEMES = {
         label:  "Dragon's turn — Strike with the Claw 龍",
         winMsgs: [
           "🏆 THE DRAGON ASCENDS! 龍 Heaven shakes, earth trembles, and the board collapses into legend!",
-          "🏆 Nine celestial courts bow before this grid victory! 龍 The Dragon breathes fire on the opposition!",
+          "🏆 Nine celestial courts bow before this grid victory! 龍 The Dragon rains on the opposition's parade!",
           "🏆 DRAGON TRIUMPHANT! 龍 Ten thousand years of draconic dominance continues unbroken!",
         ],
         primary: '#DC143C',
@@ -216,15 +216,15 @@ const THEMES = {
                 '--p1-rgb':'220,20,60' },
       },
       hindu: {
-        symbol: '鳳', name: 'Phoenix', title: 'Eternal Flame',
+        symbol: '鳳', name: 'Phoenix', title: 'Radiant Plumes',
         cornerGlyphs: ['鳳','火','花','光'],
         winCry: 'THE PHOENIX RISES',
-        winLine: 'From sacred flames a champion emerges, immaculate.',
-        lore:   'Born of sacred fire, whose song silences all other music',
+        winLine: 'On shining wings a champion lands, immaculate.',
+        lore:   'Bringer of peace, whose song silences all other music',
         intro:  "The Phoenix lands. The air tastes of cinnamon and destiny.",
-        label:  "Phoenix's turn — Rise from the Flame 鳳",
+        label:  "Phoenix's turn — Spread your Wings 鳳",
         winMsgs: [
-          "🏆 THE PHOENIX PREVAILS! 鳳 From the sacred flames, a champion emerges absolutely immaculate!",
+          "🏆 THE PHOENIX PREVAILS! 鳳 On shining wings, a champion lands absolutely immaculate!",
           "🏆 The Fenghuang has deemed this board worthy of its landing! 🌟 The universe is honoured.",
           "🏆 PHOENIX REIGNS! 鳳 Beauty, grace, and utterly devastating tactical grid awareness!",
         ],
@@ -244,10 +244,10 @@ const THEMES = {
     corners: ['⛩','🥷','⚔','🌸'],
     footer:  ['⛩','⚔','🌸','🥷','🗡','🌙'],
     loreFacts: [
-      "Miyamoto Musashi won 60+ duels and showed up late to every single one. Deliberately. Psychological warfare.",
+      "Miyamoto Musashi said he won more than 60 duels. In the most famous stories he shows up late on purpose, just to annoy his opponent.",
       "The word 'ninja' only became common in the 20th century. Historically they were called 'shinobi.' Ninja is marketing.",
       "Some samurai practiced ikebana (flower arranging) alongside swordsmanship. Balance is the way of Bushido.",
-      "Most historical 'ninja attacks' were disinformation campaigns run by ninja themselves. circa 1400 CE. Genius.",
+      "Real ninja were mostly spies. Sneaking in, listening and getting home with the news mattered more than fighting.",
       "A katana's steel was folded only about 10 to 15 times, but every fold doubles the layers. Ten folds make 1,024! The math is staggering.",
     ],
     music: {
@@ -330,7 +330,7 @@ const QUIPS = {
   },
   'dragon-phoenix': {
     egypt: ['The Dragon roars approval.', 'Ancient. Inevitable. Crimson.', 'Nine heavens bear witness.', 'Rain follows the Dragon.'],
-    hindu: ['Elegance personified.', 'The Fenghuang is pleased.', 'Worthy. Barely.', 'Fire and grace, intertwined.'],
+    hindu: ['Elegance personified.', 'The Fenghuang is pleased.', 'Worthy. Barely.', 'Grace in every feather.'],
   },
   'samurai-ninja': {
     egypt: ['Swift as wind.', 'Honor maintained.', 'The blade approves.', 'Bushido is satisfied.'],

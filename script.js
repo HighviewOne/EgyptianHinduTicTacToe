@@ -342,8 +342,8 @@ const AI_TAUNTS = {
     "Valhalla awaits the bold — and the tactically superior.",
   ],
   'dragon-phoenix': [
-    "The Dragon's fire consumes all obstacles. 龍",
-    "The Phoenix rises from YOUR ashes. 🌟",
+    "The Dragon's storm sweeps all obstacles away. 龍",
+    "The Phoenix only lands on winning squares. 🌟",
     "Five thousand years of strategy. I remember all of it.",
     "Ancient wisdom from the time of the Yellow Emperor.",
   ],
